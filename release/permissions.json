@@ -1,0 +1,3 @@
+{
+  "${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION": "AndroidX uses this app-specific permission for non-exported broadcast receivers."
+}

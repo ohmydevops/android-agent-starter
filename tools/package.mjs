@@ -3,10 +3,13 @@ import {execFileSync} from 'node:child_process'
 import {resolve,join} from 'node:path'
 import {inspect,sha,verifyBundle} from './artifact.mjs'
 
+import {checkPermissions} from './permissions.mjs'
+
 const source='app/build/outputs'
 const apk=source+'/apk/release/app-release.apk'
 const bundle=source+'/bundle/release/app-release.aab'
 const info=inspect(apk)
+checkPermissions(apk)
 const {id,version,code,cert}=info
 if (!/^\d+\.\d+\.\d+$/.test(version)) throw Error('Use numeric major.minor.patch')
 const metadata=JSON.parse(readFileSync(source+'/apk/release/output-metadata.json','utf8'))

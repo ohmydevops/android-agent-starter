@@ -19,7 +19,6 @@ class AppModelTest {
 
     @Before fun setUp() {
         Dispatchers.setMain(StandardTestDispatcher())
-        model = AppModel(store)
     }
 
     @After fun tearDown() {
@@ -29,6 +28,7 @@ class AppModelTest {
 
     @Test fun failedReadCanRecoverWithoutShowingFirstRun() = runTest {
         store.unavailable = true
+        model = AppModel(store)
         assertNull(model.state.value.snapshot)
         runCurrent()
         assertEquals(State(error = true), model.state.value)
@@ -39,6 +39,7 @@ class AppModelTest {
     }
 
     @Test fun failedWriteKeepsTheLastPersistedCount() = runTest {
+        model = AppModel(store)
         runCurrent()
         store.unavailable = true
         model.change(1)

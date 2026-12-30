@@ -7,7 +7,10 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.*
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.StateRestorationTester
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
 import androidx.test.platform.app.InstrumentationRegistry
 import dev.starter.app.domain.*
 import dev.starter.app.ui.*
@@ -35,6 +38,42 @@ class StarterTest {
         ui.onNodeWithTag("replay").performScrollTo().performClick()
         ui.onNodeWithTag("done").performClick()
         ui.onNodeWithTag("replay").assertIsDisplayed()
+    }
+
+    @OptIn(ExperimentalTestApi::class)
+    @Test fun settingsAndReplayedGuideSurviveSavedStateRestoration() {
+        val restore = StateRestorationTester(ui)
+        restore.setContent {
+            StarterTheme(Appearance.Light) {
+                Root(State(Snapshot(42, Appearance.Light, true)), {}, {}, {}, {})
+            }
+        }
+        ui.onNodeWithTag("settings").performClick()
+        ui.onNodeWithTag("replay").performScrollTo().performClick()
+        restore.emulateSavedInstanceStateRestore()
+        ui.onNodeWithTag("done").assertIsDisplayed().performClick()
+        ui.onNodeWithTag("replay").performScrollTo().assertIsDisplayed()
+    }
+
+    @OptIn(ExperimentalTestApi::class)
+    @Test fun mainActionsStayReachableWhenResizedWithLargeText() {
+        var width by mutableStateOf(320.dp)
+        ui.setContent {
+            DeviceConfigurationOverride(
+                DeviceConfigurationOverride.ForcedSize(DpSize(width, 480.dp)) then
+                    DeviceConfigurationOverride.FontScale(1.5f)
+            ) {
+                StarterTheme(Appearance.Light) {
+                    Root(State(Snapshot(42, Appearance.Light, true)), {}, {}, {}, {})
+                }
+            }
+        }
+        for (dpWidth in listOf(320, 610, 900)) {
+            ui.runOnIdle { width = dpWidth.dp }
+            ui.onNodeWithTag("settings").performScrollTo().assertIsDisplayed()
+            ui.onNodeWithTag("add").performScrollTo().assertIsDisplayed().assertHasClickAction()
+            ui.onNodeWithTag("undo").performScrollTo().assertIsDisplayed().assertHasClickAction()
+        }
     }
 
     @Test fun localizedScreens() {

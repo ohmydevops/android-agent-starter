@@ -9,9 +9,12 @@ Use the checks in `docs/ANDROID-QUALITY.md` that apply. Include test results, de
 - [ ] Lint, builds and tests for success, failure and retry
 - [ ] State restoration, Back, resizing, large text and keyboard or TalkBack
 - [ ] English and RTL screenshots in both themes with synthetic data
-- [ ] Offline behavior, upgrade path and stored data checked
+- [ ] Existing clients still work with shared services and data
+- [ ] In-place upgrades preserve user data, settings and pending changes
 - [ ] New APK permissions explained, denial tested and SDK data use reviewed
 - [ ] Help, screenshots and release notes current
 - [ ] No credentials or real user data in the change or artifacts
 
-## Risks and rollback
+## Compatibility and recovery
+
+Which shipped versions did you check? What remains unverified? If the change fails after deployment, how will you protect users who have already updated and those who have not?

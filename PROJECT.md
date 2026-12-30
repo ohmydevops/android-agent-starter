@@ -1,22 +1,22 @@
 # Starter
 
-Application ID `dev.starter.app`. Debug adds `.debug`. English is the default language. Persian uses RTL and localized digits.
+Use this file for decisions that future contributors and agents need. Keep it current when the product, supported versions or public contracts change. Confirm the baseline against release evidence. Keep unknowns explicit.
 
-## Replace this brief on day one
+## Product
 
-- Audience, problem and single most important flow
-- Product name, locales, supported devices, offline behavior
-- What stays free, what may be paid and how to restore purchases
-- Data retention, backups, permissions and remote services
-- Distribution channels and highest version code already shipped
-- Success criteria, exclusions and current verification gaps
+- Record the audience, intended outcome, primary user action and scope.
+- Describe success and recovery from a likely failure.
+- Specify supported languages, devices, offline behavior and data retention where relevant.
 
-## Evidence for the first flow
+## Compatibility baseline
 
-Follow the [Android quality guide](docs/ANDROID-QUALITY.md). Replace these examples with the app's own acceptance checks.
+Application ID `dev.starter.app` with a separate `.debug` suffix. Confirm the build settings for each distribution channel.
 
-- Increment the counter, reopen the app and confirm the saved count.
-- Simulate a storage failure, retry and confirm the previous value survives.
-- Record the automated test, device and OS, screenshot path and any unverified behavior.
+- **Installed versions.** Record the last shipped build per channel, the oldest supported client, minimum Android version and where to verify them. Distinguish published releases from drafts.
+- **Existing behavior.** Describe user actions and external interfaces that must keep working while old and new clients coexist.
+- **Data.** Identify persistent formats, stable identifiers and any outstanding migrations. Include sync and conflict rules when devices share data.
+- **Support decisions.** Record agreed changes to compatibility, transition windows and recovery options. Keep a link to the decision or release evidence.
 
-The example stores a counter, theme choice and one introduction flag on device. No account, network or runtime permissions are required. The demo site is illustrative. Its UI is not part of the Android binary.
+## Verification
+
+Record reproducible checks for critical flows. Include how to test an older client and an in-place upgrade where applicable. Link to relevant tests or sanitized fixtures. Track any gaps that the next change must account for.

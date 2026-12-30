@@ -6,7 +6,7 @@ Use this guide when planning a feature, writing its tests and reviewing a releas
 
 Write one sentence in [PROJECT.md](../PROJECT.md) describing what the user does, what they see and what must survive leaving the app. Add a failure case.
 
-For example, after a hiker marks gloves as packed, the list and total should agree after reopening the app offline. If the write fails, retain the previous total and offer a retry. The hiking planner is a website demo. The Android sample uses a counter.
+For an existing product, record what should stay unchanged for people still running an earlier release and for people who update. Apply the [backward compatibility skill](../.agents/skills/android-backward-compatibility/SKILL.md) when a change crosses either boundary.
 
 ## Match the test to the change
 
@@ -19,10 +19,10 @@ For example, after a hiker marks gloves as packed, the list and total should agr
 | Interaction | Give controls a meaningful name, role and state. Keep touch targets at least 48 dp. Complete the task with TalkBack and a hardware keyboard. Check focus order, contrast and feedback without color or motion. See [accessibility testing](https://developer.android.com/develop/ui/compose/accessibility/testing). |
 | A dependency or permission | Prefer a system picker or intent if it covers the task. Request access in context. Test denial and revocation. Check the [merged manifest](https://developer.android.com/build/manage-manifests) for new permissions and exported components. See [minimizing requests](https://developer.android.com/privacy-and-security/minimize-permission-requests). |
 
-## What CI proves
+## Coverage of the starter workflow
 
 - The Node tests cover project naming and APK permission review on Windows, macOS and Linux. This upstream template also smoke-tests project generation.
-- JUnit tests cover counter behavior and a fake settings repository. A failed initial read can recover without showing a false first launch. A failed write keeps the last persisted count.
+- JUnit tests cover business rules and storage failures with a fake repository. Keep coverage for first launch, failed reads, recovery and failed writes as you replace the sample.
 - An API 35 emulator runs Compose tests for the guide, settings restoration, localized digits and actions at 320, 610 and 900 dp with 1.5× text. [StateRestorationTester and DeviceConfigurationOverride](https://developer.android.com/develop/ui/compose/testing/common-patterns) exercise specific UI states. Test actual process death, resizing and device behavior separately.
 - Review the four English and Persian light and dark captures in `build/screens` or the `device-tests` artifact. They are visual evidence. CI does not compare pixels against approved images.
 
@@ -45,5 +45,5 @@ The check reads [AAPT2](https://developer.android.com/tools/aapt2) output from t
 
 1. Install the [signed candidate](RELEASE.md) over the previous version with synthetic data. Check cold start, saved records, upgrades and the main flow on the oldest supported and current Android versions. Keep a rollback or corrective release plan.
 2. Measure startup and scrolling on a representative physical device with a release build. Evaluate [R8 and resource shrinking](https://developer.android.com/topic/performance/app-optimization/enable-app-optimization) together. This starter leaves minification off. When enabling it, test the optimized build and retain the matching mapping privately. Consider [Baseline Profiles](https://developer.android.com/topic/performance/baselineprofiles/overview) for measured hot paths.
-3. If any dependency ships native libraries, inspect the final artifacts and test [16 KB page size support](https://developer.android.com/guide/practices/page-sizes) on a matching device or emulator.
+3. If any dependency ships native libraries, verify both ELF segment alignment and APK ZIP alignment. Test [16 KB page size support](https://developer.android.com/guide/practices/page-sizes) on a matching device or emulator.
 4. For a Play rollout, compare user-perceived crashes and ANRs in [Android vitals](https://developer.android.com/google/play/vitals) by version and device. Investigate regressions before expanding the rollout. Record the affected flow, mitigation and regression test.

@@ -13,6 +13,16 @@ node tools/init.mjs io.example.notes "Notes" "Notes"
 
 On Windows use PowerShell and `./gradlew.bat`. On Linux and macOS use `./gradlew`. Run init once on a clean copy. Inspect the diff, update PROJECT.md and replace the example. Find app-debug.apk in app/build/outputs/apk/debug.
 
+## Optional GitHub CLI
+
+Git handles local work. [GitHub CLI](https://cli.github.com/) also lets a coding agent create a repository from this template, open pull requests and follow CI runs from your terminal. Check `gh --version` before installing.
+
+- On Windows with [WinGet](https://github.com/cli/cli/blob/trunk/docs/install_windows.md#winget), run `winget install --id GitHub.cli --exact`.
+- On macOS with [Homebrew](https://formulae.brew.sh/formula/gh), run `brew install gh`.
+- On Linux, follow the [instructions for your distribution](https://github.com/cli/cli/blob/trunk/docs/install_linux.md).
+
+Reopen the terminal if needed. [Check the active account](https://cli.github.com/manual/gh_auth_status) with `gh auth status --active --hostname github.com`. If signed out, run `gh auth login --hostname github.com --web` and finish [sign-in](https://cli.github.com/manual/gh_auth_login) in the browser. Check the account and remote again before pushing.
+
 ## Test safely
 
 Choose [quality checks for the feature](ANDROID-QUALITY.md) before implementing it. The [local commands](ANDROID-QUALITY.md#run-locally) cover CI, release permissions and the disposable emulator.

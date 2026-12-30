@@ -16,6 +16,14 @@ If the user has not shared an idea yet, ask **What would you like to build?** Wa
 
 Follow [setup](docs/DEVELOPMENT.md) in a fresh copy. Keep the starter upstream separate from the new app. Replace sample content and its tests with one complete flow. Keep the user's app out of the upstream template.
 
+## Establish the design system before building screens
+
+Before designing a screen, check [PROJECT.md](PROJECT.md#design-system), the app theme and shared components. Reuse the existing system. If none exists, start with a small one for the first user flow.
+
+- Define shared color roles, typography, spacing and shapes. Set common interaction states for controls that the flow needs.
+- Build screens from those styles and components. When a pattern repeats, extend the shared component or add a named variant instead of copying styles into each screen.
+- Check other screens that use a shared component before changing its defaults. Record where the system lives and any intentional exceptions in PROJECT.md.
+
 ## Implement and verify
 
 - Choose checks from the [Android quality guide](docs/ANDROID-QUALITY.md) for the change. Include the main action and a meaningful failure case. Keep architecture proportional to the feature.

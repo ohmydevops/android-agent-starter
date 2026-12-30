@@ -8,6 +8,10 @@ Use this file for decisions that future contributors and agents need. Keep it cu
 - Describe success and recovery from a likely failure.
 - Specify supported languages, devices, offline behavior and data retention where relevant.
 
+## Design system
+
+Link to the theme, shared styles, reusable components and any design reference. Record decisions that future screens should follow and explain intentional exceptions. Keep the actual values in one place.
+
 ## Compatibility baseline
 
 Application ID `dev.starter.app` with a separate `.debug` suffix. Confirm the build settings for each distribution channel.

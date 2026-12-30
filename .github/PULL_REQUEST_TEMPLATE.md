@@ -7,6 +7,7 @@ What action did you test, what changed and what happens on failure?
 Use the checks in `docs/ANDROID-QUALITY.md` that apply. Include test results, device or API level, and gaps. Mark unrelated checks as N/A.
 
 - [ ] Lint, builds and tests for success, failure and retry
+- [ ] UI reuses the design system and changes to shared components were checked on affected screens
 - [ ] State restoration, Back, resizing, large text and keyboard or TalkBack
 - [ ] English and RTL screenshots in both themes with synthetic data
 - [ ] Existing clients still work with shared services and data

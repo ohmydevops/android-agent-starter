@@ -1,6 +1,6 @@
 # Start a project
 
-Use JDK 21, Node 22+, Git and the Android SDK with platform 37.0, build tools 36.0.0 and platform tools. Set JAVA_HOME and ANDROID_HOME in your shell.
+Use JDK 21, Node 22+, Git and the Android SDK with platform 37.1, build tools 36.0.0 and platform tools. Set JAVA_HOME and ANDROID_HOME in your shell.
 
 Choose **Use this template** or use an authenticated GitHub CLI. Substitute your own project name, app ID and localized labels.
 

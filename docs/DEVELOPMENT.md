@@ -15,6 +15,8 @@ On Windows use PowerShell and `./gradlew.bat`. On Linux and macOS use `./gradlew
 
 ## Test safely
 
+Choose [quality checks for the feature](ANDROID-QUALITY.md) before implementing it. The [local commands](ANDROID-QUALITY.md#run-locally) cover CI, release permissions and the disposable emulator.
+
 Run `adb devices -l`. With only a disposable emulator attached, run `./gradlew assembleDebug assembleDebugAndroidTest`, then `node tools/screens.mjs emulator-5554 --test` using its actual serial. Inspect build/screens. Connected tests can remove test packages. Disconnect personal devices first.
 
 For an authorized upgrade use `adb -s SERIAL install -r PATH.apk`. On a signature mismatch stop and locate the matching signer. Never uninstall or clear storage as a workaround. Upgrade a previous release with sample data and verify settings, navigation and offline behavior.

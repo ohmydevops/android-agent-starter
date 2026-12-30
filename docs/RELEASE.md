@@ -41,6 +41,8 @@ unset ANDROID_STORE_PASSWORD ANDROID_KEY_PASSWORD
 
 ## Ship a version
 
+Use the [rollout checklist](ANDROID-QUALITY.md#before-and-after-rollout). Packaging checks the signed APK against [documented permissions](../release/permissions.json).
+
 1. Increase versionCode and versionName in app/build.gradle.kts. Update release/notes.en.md and release/notes.fa.md with user-visible changes. Archive any prior dist output for that version.
-2. For local packaging set PREVIOUS_APK to compare the previous signer. For optional Bazaar BIN generation set BAZAAR_SIGNER_JAR to the verified [vendor jar](https://github.com/cafebazaar/bundle-signer/releases/tag/v0.1.13). Inspect dist/VERSION and checksums. Test the optimized signed upgrade on an isolated device.
+2. For local packaging set PREVIOUS_APK to compare the previous signer. For optional Bazaar BIN generation set BAZAAR_SIGNER_JAR to the verified [vendor jar](https://github.com/cafebazaar/bundle-signer/releases/tag/v0.1.13). Inspect dist/VERSION and checksums. Test the signed upgrade on an isolated device.
 3. Wait for Android CI on the exact main commit. Run `gh workflow run release.yml --ref main -f version=1.0.0` with the actual version. Inspect the draft, signatures, checksums and notes before publishing. Store submission is separate. Retain the matching R8 mapping privately when minification is enabled.

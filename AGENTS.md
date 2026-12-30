@@ -2,12 +2,14 @@
 
 If the user hasn't shared an idea yet, ask **What would you like to build?** Wait for the answer. Capture the goal and first acceptance check in [PROJECT.md](PROJECT.md). Avoid a long setup interview.
 
+Read [Android quality checks](docs/ANDROID-QUALITY.md) when planning the first flow. Choose the relevant checks for each change and record one failure case alongside the happy path.
+
 ## First working version
 
 - Inspect the worktree and remotes. Keep the starter upstream separate from the new app. Never push a user's app to the template. Work locally until a destination is authorized.
 - Follow [setup](docs/DEVELOPMENT.md) in a fresh copy. Keep published IDs, signatures and storage keys stable on existing projects.
 - Replace the counter, onboarding, icon and tests with one complete flow. Handle empty, pending, failure and retry states. Preserve input on back and rotation.
-- Keep business rules in Kotlin, persistence behind a repository and immutable screen state in a ViewModel. Collect with lifecycle awareness. Use DataStore for small preferences. Keep file access off the main thread.
+- Keep business rules in Kotlin. Inject repositories into ViewModels, expose immutable state and collect with lifecycle awareness. Use DataStore for small preferences. Keep file access off the main thread. Test failures with a fake repository.
 - Minimize permissions and dependencies. Add networking or analytics only for a product need. Never put secrets in the client or log personal data.
 
 ## UI checks
@@ -25,6 +27,6 @@ If the user hasn't shared an idea yet, ask **What would you like to build?** Wai
 
 ## Before handoff
 
-Run unit tests, lint and a debug build. Use a disposable emulator for UI tests and screenshots. Target a specific device for authorized installs and respect install-only requests. Report what passed, what remains unverified, screenshots and artifact paths.
+Run the [local checks](docs/ANDROID-QUALITY.md#run-locally) for the affected code. Review new APK permissions and document necessary ones in [permissions.json](release/permissions.json). Use a disposable emulator for UI tests and screenshots. Target a specific device for authorized installs and respect install-only requests. Report what passed, what remains unverified, screenshots and artifact paths.
 
 Review [signing](docs/RELEASE.md) and [Play Protect](docs/PLAY-PROTECT.md) when relevant. Keep keys outside Git and PR jobs. Require authorization for uploads, publishing, appeals or key changes.

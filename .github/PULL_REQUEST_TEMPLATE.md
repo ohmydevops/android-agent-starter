@@ -1,10 +1,17 @@
 ## User-visible outcome
 
+What action did you test, what changed and what happens on failure?
+
 ## Verification
-- [ ] Unit tests and lint
-- [ ] Emulator smoke test, RTL/LTR, both themes, large font and back
-- [ ] Upgrade path and data compatibility checked where applicable
+
+Use the checks in `docs/ANDROID-QUALITY.md` that apply. Include test results, device or API level, and gaps. Mark unrelated checks as N/A.
+
+- [ ] Lint, builds and tests for success, failure and retry
+- [ ] State restoration, Back, resizing, large text and keyboard or TalkBack
+- [ ] English and RTL screenshots in both themes with synthetic data
+- [ ] Offline behavior, upgrade path and stored data checked
+- [ ] New APK permissions explained, denial tested and SDK data use reviewed
 - [ ] Help, screenshots and release notes current
-- [ ] No credentials, real user data or unnecessary permissions
+- [ ] No credentials or real user data in the change or artifacts
 
 ## Risks and rollback

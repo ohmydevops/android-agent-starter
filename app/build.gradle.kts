@@ -6,7 +6,7 @@ plugins {
 val releaseStore = providers.environmentVariable("ANDROID_KEYSTORE").orNull
 android {
     namespace = "dev.starter.app"
-    compileSdk { version = release(37) }
+    compileSdk { version = release(37) { minorApiLevel = 1 } }
 
     defaultConfig {
         applicationId = "dev.starter.app"

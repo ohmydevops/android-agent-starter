@@ -1,0 +1,7 @@
+# Review a Play Protect warning
+
+1. Record the exact warning, distribution channel, device OS and date. Redact personal data from screenshots. Distinguish an installation warning from a store review or an unknown-source setting.
+2. Obtain the exact distributed signed APK. Check its package, version, signing certificate and origin. An AAB, a rebuilt APK and a certificate fingerprint have different hashes. Review permissions, exported components, SDKs and network behavior.
+3. Run `node tools/appeal.mjs path/to/app.apk https://example.org/app` with the real public listing. Verify the SHA-256 against the distributed file. Review the draft locally. Check an existing [VirusTotal](https://www.virustotal.com/) report by hash if appropriate. Uploading a sample can share it with third parties and requires authorization.
+4. Review [Google's guidance](https://support.google.com/googleplay/android-developer/answer/2992033?hl=en). If a false positive is plausible, explain the app's purpose, the affected version, relevant permissions and reproducible steps. Include only verified findings. Never include keystores, tokens or user data.
+5. With authorization, use the [official appeal form](https://support.google.com/googleplay/android-developer/contact/protectappeals?hl=en). Save the submission receipt privately and track the response. A receipt confirms submission only. Avoid duplicate requests.

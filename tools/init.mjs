@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 
 const reserved = new Set(('abstract as assert boolean break byte case catch char class const continue default do double else enum extends false final finally float for fun goto if implements import in instanceof int interface is long native new null object package private protected public return short static strictfp super switch synchronized this throw throws transient true try typealias typeof val var void volatile when while').split(' '))
 export function validate(id, en, fa) {
-  if (!/^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/.test(id || '') || id.length > 150 ||
+  if (typeof id !== 'string' || !/^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/.test(id || '') || id.length > 150 ||
       id.split('.').some(p => reserved.has(p)) || id === 'dev.starter.app' || id.endsWith('.debug'))
     throw Error('Choose a unique lowercase reverse domain ID, e.g. ir.example.notes')
   for (const name of [en,fa]) {

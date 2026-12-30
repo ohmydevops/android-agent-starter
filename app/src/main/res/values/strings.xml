@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Starter</string>
+    <string name="title">Counter</string>
+    <string name="hint">Tap to count. Your total stays on this device.</string>
+    <string name="add">Add one</string>
+    <string name="undo">Undo one</string>
+    <string name="settings">Settings</string>
+    <string name="back">Back</string>
+    <string name="appearance">Appearance</string>
+    <string name="system">System</string>
+    <string name="light">Light</string>
+    <string name="dark">Dark</string>
+    <string name="guide">Quick guide</string>
+    <string name="start">Got it</string>
+    <string name="help">Use the counter to track anything. Undo removes one count. You can reopen this guide from Settings.</string>
+    <string name="error">Could not access saved data. Please retry.</string>
+    <string name="retry">Retry</string>
+</resources>

@@ -1,0 +1,12 @@
+// Explicit opt-in for networks that cannot reach Google Maven.
+settingsEvaluated { settings ->
+    def repos = settings.dependencyResolutionManagement.repositories
+    def fallback = repos.maven { url = uri('https://maven.aliyun.com/repository/google') }
+    repos.exclusiveContent {
+        forRepositories(fallback)
+        filter {
+            includeGroupByRegex('com\\.android(\\..*)?')
+            includeGroupByRegex('androidx\\..*')
+        }
+    }
+}

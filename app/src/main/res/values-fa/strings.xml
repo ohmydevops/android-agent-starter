@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">آغاز</string>
+    <string name="title">شمارنده</string>
+    <string name="hint">با هر بار لمس، یک مورد به شمارنده اضافه می‌شود. عدد روی این دستگاه می‌ماند.</string>
+    <string name="add">یکی اضافه کن</string>
+    <string name="undo">یکی کم کن</string>
+    <string name="settings">تنظیمات</string>
+    <string name="back">بازگشت</string>
+    <string name="appearance">ظاهر برنامه</string>
+    <string name="system">سیستم</string>
+    <string name="light">روشن</string>
+    <string name="dark">تیره</string>
+    <string name="guide">راهنمای کوتاه</string>
+    <string name="start">فهمیدم</string>
+    <string name="help">با شمارنده هر چیزی را بشمار. برای اصلاح عدد، یکی کم کن. این راهنما همیشه از تنظیمات در دسترس است.</string>
+    <string name="error">دسترسی به اطلاعات ممکن نشد. دوباره تلاش کن.</string>
+    <string name="retry">تلاش دوباره</string>
+</resources>

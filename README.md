@@ -1,13 +1,8 @@
 ![Android Agent Starter](docs/cover.png)
 
 ```text
-Hey agent, build [APP IDEA] for [AUDIENCE].
-Create a new repo from https://github.com/ohmydevops/android-agent-starter
-and clone the new repo. Read AGENTS.md and PROJECT.md first.
-Use [PACKAGE ID] and [APP NAME]. Replace the counter with one working flow.
-Keep data local by default. Check English and RTL layouts in both themes.
-Run lint, tests and a debug build. Show screenshots and the APK.
-Ask before publishing, uploading files or changing signing credentials.
+Hey agent, clone https://github.com/ohmydevops/android-agent-starter and ask me what I want to build.
+Then use this starter to turn my idea into an Android app.
 ```
 
 [Use this template](https://github.com/ohmydevops/android-agent-starter/generate) · [Interactive demo](https://ohmydevops.github.io/android-agent-starter-site/) · [Agent guide](AGENTS.md) · [Signed releases](docs/RELEASE.md) · [Play Protect](docs/PLAY-PROTECT.md)

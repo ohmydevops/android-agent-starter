@@ -1,0 +1,26 @@
+# Start a project
+
+Use JDK 21, Node 22+, Git and the Android SDK with platform 37.0, build tools 36.0.0 and platform tools. Set JAVA_HOME and ANDROID_HOME in your shell.
+
+Choose **Use this template** or use an authenticated GitHub CLI. Substitute your own project name, app ID and localized labels.
+
+```sh
+gh repo create my-app --template ohmydevops/android-agent-starter --private --clone
+cd my-app
+node tools/init.mjs io.example.notes "Notes" "Notes"
+./gradlew testDebugUnitTest lintDebug assembleDebug
+```
+
+On Windows use PowerShell and `./gradlew.bat`. On Linux and macOS use `./gradlew`. Run init once on a clean copy. Inspect the diff, update PROJECT.md and replace the example. Find app-debug.apk in app/build/outputs/apk/debug.
+
+## Test safely
+
+Run `adb devices -l`. With only a disposable emulator attached, run `./gradlew connectedDebugAndroidTest`, then `node tools/screens.mjs emulator-5554` using its actual serial. Inspect build/screens. Connected tests can remove test packages. Disconnect personal devices first.
+
+For an authorized upgrade use `adb -s SERIAL install -r PATH.apk`. On a signature mismatch stop and locate the matching signer. Never uninstall or clear storage as a workaround. Upgrade a previous release with sample data and verify settings, navigation and offline behavior.
+
+## Build troubleshooting
+
+Check `./gradlew --version`, installed SDK packages and license acceptance. Use the wrapper with the pinned checksum. For restricted networks review tools/mirror.init.gradle before opting in with `-I tools/mirror.init.gradle`. Offline mode requires a populated cache. Keep credentials and local paths out of commits.
+
+The [website](https://github.com/ohmydevops/android-agent-starter-site) lives separately so generated apps only inherit Android files and tooling.
